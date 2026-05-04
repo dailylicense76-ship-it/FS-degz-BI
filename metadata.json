@@ -1,0 +1,6 @@
+{
+  "name": "TaxFormix AI - BIR Financial Statement Generator",
+  "description": "AI-powered system for generating BIR-compliant Financial Statements. Upload Excel data to produce professional quarterly reports with smart compliance auditing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
