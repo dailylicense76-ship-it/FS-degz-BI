@@ -1,8 +1,18 @@
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const getAIClient = () => {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    console.warn("GEMINI_API_KEY is not defined. AI features will be disabled.");
+    return null;
+  }
+  return new GoogleGenAI({ apiKey });
+};
+
+const ai = getAIClient();
 
 export async function analyzeFinancialCompliance(dataSummary: string) {
+  if (!ai) return null;
   const prompt = `You are a Philippine BIR Tax Compliance Expert and CPA. 
   Analyze the following financial statement summary for BIR compliance (Quarterly reporting). 
   Look for common issues like:
@@ -44,6 +54,7 @@ export async function analyzeFinancialCompliance(dataSummary: string) {
 }
 
 export async function mapExcelColumns(headers: string[]) {
+  if (!ai) return null;
   const prompt = `Given the following Excel headers from a financial file: [${headers.join(", ")}].
   Map them to standard accounting fields: 'Account Code', 'Account Name', 'Category', 'Amount/Balance'.
   Return a mapping object where keys are standard fields and values are the excel headers.`;
